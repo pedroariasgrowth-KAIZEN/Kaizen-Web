@@ -1,396 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaizen Agency — Podcasting & Contenido · Granada</title>
+  <meta name="description" content="Producimos podcasts y contenido estratégico para empresas y profesionales que quieren construir autoridad real. Granada, Andalucía." />
 
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-.w { background:#0a0a0a; color:#e8e4de; font-family:var(--font-sans); overflow-x:hidden; }
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" />
 
-/* NAV */
-.nav { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 2.5rem; position:absolute; top:0; left:0; right:0; z-index:30; }
-.nav-logo { font-size:17px; font-weight:500; letter-spacing:0.1em; color:#fff; }
-.nav-logo span { color:#f87316; }
-.nav-links { display:flex; gap:2rem; list-style:none; }
-.nav-links a { color:rgba(255,255,255,0.5); font-size:13px; text-decoration:none; letter-spacing:0.04em; transition:color 0.2s; }
-.nav-links a:hover { color:#fff; }
-.nav-cta { background:#f87316; color:#0a0a0a; border:none; padding:9px 20px; border-radius:5px; font-size:13px; font-weight:500; cursor:pointer; }
+  <!-- Icons (Tabler) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
 
-/* HERO VIDEO */
-.hero { position:relative; height:100vh; min-height:600px; display:flex; flex-direction:column; justify-content:flex-end; padding:0 2.5rem 4rem; overflow:hidden; }
-.hero-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
-.hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.5) 50%, rgba(10,10,10,0.92) 100%); z-index:1; }
-.hero-content { position:relative; z-index:2; }
-.hero-badge { font-size:11px; letter-spacing:0.15em; color:rgba(255,255,255,0.45); text-transform:uppercase; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; }
-.hero-badge-dot { width:6px; height:6px; border-radius:50%; background:#f87316; display:inline-block; animation:pulse 2s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-.hero-h1 { font-size:clamp(3.2rem,7vw,5.5rem); font-weight:500; line-height:1.05; color:#fff; letter-spacing:-0.02em; margin-bottom:2rem; }
-.hero-h1 em { color:#f87316; font-style:normal; }
-.hero-bottom { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; }
-.hero-desc { font-size:15px; color:rgba(255,255,255,0.5); line-height:1.7; max-width:400px; }
-.hero-btns { display:flex; gap:0.75rem; flex-shrink:0; }
-.btn-p { background:#f87316; color:#0a0a0a; border:none; padding:13px 26px; border-radius:5px; font-size:14px; font-weight:500; cursor:pointer; }
-.btn-g { background:rgba(255,255,255,0.08); color:#fff; border:0.5px solid rgba(255,255,255,0.2); padding:13px 26px; border-radius:5px; font-size:14px; cursor:pointer; backdrop-filter:blur(4px); }
-.hero-mute { position:absolute; bottom:2rem; right:2.5rem; z-index:3; background:rgba(255,255,255,0.1); border:0.5px solid rgba(255,255,255,0.15); color:#fff; padding:8px 14px; border-radius:5px; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:6px; backdrop-filter:blur(4px); }
+  <!-- Stylesheet — bump ?v= on every deploy -->
+  <link rel="stylesheet" href="styles.css?v=20260601" />
+</head>
+<body>
 
-/* TICKER */
-.ticker-wrap { border-bottom:0.5px solid #1e1e1e; padding:1rem 0; overflow:hidden; background:#0d0d0d; }
-.ticker { display:flex; gap:3rem; animation:tick 20s linear infinite; width:max-content; }
-.ticker-item { font-size:12px; letter-spacing:0.15em; color:#333; text-transform:uppercase; white-space:nowrap; display:flex; align-items:center; gap:0.75rem; }
-.ticker-dot { width:5px; height:5px; border-radius:50%; background:#f87316; flex-shrink:0; }
-@keyframes tick { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
-/* SHOWREEL */
-.showreel { padding:5rem 2.5rem; }
-.sr-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
-.sec-label { font-size:11px; letter-spacing:0.15em; color:#555; text-transform:uppercase; margin-bottom:0.5rem; }
-.sec-h2 { font-size:clamp(1.6rem,3.5vw,2.4rem); font-weight:500; color:#e8e4de; line-height:1.1; }
-.sec-desc-r { font-size:14px; color:#555; line-height:1.7; max-width:300px; text-align:right; }
-.video-player { position:relative; border-radius:10px; overflow:hidden; background:#0d0d0d; border:0.5px solid #1e1e1e; aspect-ratio:16/9; }
-.video-player video { width:100%; height:100%; object-fit:cover; display:block; }
-.video-overlay { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:2rem; background:linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7)); transition:opacity 0.3s; }
-.video-overlay.hidden { opacity:0; pointer-events:none; }
-.play-btn { width:64px; height:64px; border-radius:50%; background:rgba(248,115,22,0.9); border:none; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; align-self:center; margin:auto; }
-.play-btn i { font-size:26px; margin-left:3px; }
-.video-caption { font-size:13px; color:rgba(255,255,255,0.7); letter-spacing:0.06em; text-transform:uppercase; }
-.video-mini-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
-.mini-video { position:relative; border-radius:8px; overflow:hidden; background:#111; border:0.5px solid #1e1e1e; aspect-ratio:16/9; cursor:pointer; }
-.mini-video video { width:100%; height:100%; object-fit:cover; display:block; opacity:0.7; transition:opacity 0.3s; }
-.mini-video:hover video { opacity:1; }
-.mini-label { position:absolute; bottom:0; left:0; right:0; padding:0.75rem 1rem; background:linear-gradient(transparent, rgba(0,0,0,0.85)); font-size:12px; color:rgba(255,255,255,0.8); letter-spacing:0.05em; }
+  <!-- Scroll progress -->
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress-bar" data-scroll-progress></span>
+  </div>
 
-/* SERVICES */
-.section { padding:5rem 2.5rem; }
-.sec-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
-.services-list { border-top:0.5px solid #1e1e1e; }
-.service-row { display:flex; align-items:flex-start; gap:2rem; padding:2rem 0; border-bottom:0.5px solid #1e1e1e; cursor:default; }
-.service-row:hover .svc-title { color:#f87316; }
-.svc-num { font-size:11px; color:#333; letter-spacing:0.1em; padding-top:0.2rem; min-width:36px; }
-.svc-body { flex:1; }
-.svc-title { font-size:18px; font-weight:500; color:#e8e4de; margin-bottom:0.75rem; transition:color 0.2s; }
-.svc-text { font-size:13px; color:#555; line-height:1.7; max-width:560px; }
-.svc-tags { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem; }
-.svc-tag { font-size:11px; color:#444; border:0.5px solid #222; padding:4px 10px; border-radius:30px; }
-.svc-arrow { color:#333; font-size:18px; padding-top:0.15rem; }
+  <!-- Custom cursor -->
+  <div class="cursor" data-cursor-root aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-ring"></span>
+  </div>
 
-/* ABOUT */
-.about { padding:5rem 2.5rem; background:#0d0d0d; border-top:0.5px solid #1e1e1e; border-bottom:0.5px solid #1e1e1e; }
-.about-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
-.about-left p { font-size:14px; color:#555; line-height:1.8; margin-top:1rem; }
-.about-right { display:flex; flex-direction:column; gap:2rem; }
-.stat-row { display:flex; gap:2rem; border-bottom:0.5px solid #1e1e1e; padding-bottom:2rem; }
-.stat-row:last-child { border-bottom:none; padding-bottom:0; }
-.stat-num { font-size:2.8rem; font-weight:500; color:#e8e4de; line-height:1; margin-bottom:0.4rem; }
-.stat-num span { color:#f87316; }
-.stat-label { font-size:12px; color:#444; letter-spacing:0.08em; text-transform:uppercase; }
-
-/* PROCESS */
-.process-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0; border-top:0.5px solid #1e1e1e; margin-top:3rem; }
-.process-step { padding:2rem 1.5rem 2rem 0; border-right:0.5px solid #1e1e1e; }
-.process-step:last-child { border-right:none; }
-.ps-num { font-size:11px; color:#f87316; letter-spacing:0.12em; margin-bottom:1.5rem; }
-.ps-title { font-size:15px; font-weight:500; color:#e8e4de; margin-bottom:0.5rem; }
-.ps-desc { font-size:13px; color:#555; line-height:1.6; }
-
-/* TESTIMONIAL */
-.testi { padding:5rem 2.5rem; background:#0d0d0d; border-top:0.5px solid #1e1e1e; border-bottom:0.5px solid #1e1e1e; }
-.testi-inner { display:grid; grid-template-columns:1fr 2fr; gap:4rem; align-items:start; }
-.testi-left { border-right:0.5px solid #1e1e1e; padding-right:4rem; }
-.testi-left p { font-size:13px; color:#555; margin-top:0.5rem; line-height:1.6; }
-.testi-quote { font-size:clamp(1.1rem,2.5vw,1.4rem); color:#e8e4de; line-height:1.65; font-style:italic; margin-bottom:2rem; }
-.testi-author { display:flex; align-items:center; gap:1rem; }
-.testi-avatar { width:42px; height:42px; border-radius:50%; background:#1a1a1a; border:0.5px solid #2a2a2a; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; color:#f87316; }
-.testi-name { font-size:14px; font-weight:500; color:#e8e4de; }
-.testi-role { font-size:12px; color:#555; margin-top:2px; }
-.testi-badge { display:inline-block; font-size:11px; color:#f87316; border:0.5px solid #f87316; padding:3px 10px; border-radius:30px; margin-top:1.5rem; letter-spacing:0.06em; }
-
-/* CONTACT */
-.contact { padding:5rem 2.5rem; }
-.contact-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; }
-.contact-left h2 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:500; color:#e8e4de; margin-bottom:1rem; }
-.contact-left p { font-size:14px; color:#555; line-height:1.7; margin-bottom:2rem; }
-.contact-ig { display:inline-flex; align-items:center; gap:8px; color:#888; font-size:13px; text-decoration:none; border:0.5px solid #222; padding:10px 16px; border-radius:5px; }
-.contact-ig:hover { border-color:#f87316; color:#f87316; }
-.form { display:flex; flex-direction:column; gap:0.875rem; }
-.form input,.form textarea,.form select { background:#111; border:0.5px solid #222; color:#e8e4de; padding:12px 14px; border-radius:5px; font-size:13px; font-family:var(--font-sans); width:100%; outline:none; }
-.form input:focus,.form textarea:focus { border-color:#f87316; }
-.form input::placeholder,.form textarea::placeholder { color:#333; }
-.form textarea { min-height:110px; resize:vertical; }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:0.875rem; }
-.form select { color:#666; }
-.form-submit { background:#f87316; color:#0a0a0a; border:none; padding:13px; border-radius:5px; font-size:14px; font-weight:500; cursor:pointer; width:100%; }
-
-/* FOOTER */
-.footer { padding:1.75rem 2.5rem; border-top:0.5px solid #1e1e1e; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
-.footer-logo { font-size:15px; font-weight:500; letter-spacing:0.1em; color:#333; }
-.footer-logo span { color:#f87316; }
-.footer p { font-size:12px; color:#2a2a2a; }
-
-@media(max-width:640px){
-  .about-inner,.contact-inner,.testi-inner { grid-template-columns:1fr; gap:2rem; }
-  .testi-left { border-right:none; padding-right:0; border-bottom:0.5px solid #1e1e1e; padding-bottom:2rem; }
-  .form-row { grid-template-columns:1fr; }
-  .nav-links { display:none; }
-  .video-mini-grid { grid-template-columns:1fr; }
-  .hero-h1 { font-size:2.8rem; }
-}
-</style>
-
-<div class="w">
-
-  <nav class="nav">
-    <div class="nav-logo">KAIZEN<span>.</span></div>
-    <ul class="nav-links">
+  <!-- ═══ NAV ═══ -->
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="/" class="nav-logo" aria-label="Kaizen Agency — inicio">KAIZEN<span>.</span></a>
+    <ul class="nav-links" role="list">
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#proceso">Proceso</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <button class="nav-cta" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Hablemos →</button>
+    <button class="nav-cta" aria-label="Ir a la sección de contacto">Hablemos →</button>
   </nav>
 
-  <section class="hero">
-    <video class="hero-video" id="heroVideo" autoplay muted loop playsinline
-      src="Recursos/front_podcast.mp4">
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <p class="hero-badge"><span class="hero-badge-dot"></span>Agencia de Podcasting & Contenido — Granada</p>
-      <h1 class="hero-h1">Tu marca,<br><em>amplificada.</em></h1>
-      <div class="hero-bottom">
-        <p class="hero-desc">Producimos podcasts y contenido estratégico para empresas y profesionales que quieren construir autoridad real y conectar con su audiencia.</p>
-        <div class="hero-btns">
-          <button class="btn-p" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Empezar proyecto</button>
-          <button class="btn-g" onclick="document.getElementById('servicios').scrollIntoView({behavior:'smooth'})">Ver servicios</button>
-        </div>
-      </div>
-    </div>
-    <button class="hero-mute" id="muteBtn" onclick="toggleMute()">
-      <i class="ti ti-volume-off" id="muteIcon" aria-hidden="true"></i>
-      <span id="muteText">Sin sonido</span>
-    </button>
-  </section>
+  <main id="main">
 
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span class="ticker-item"><span class="ticker-dot"></span>Producción de Podcast</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Estrategia de Contenido</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Edición Profesional</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Distribución Multiplataforma</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Reels & Clips</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Copywriting</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Producción de Podcast</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Estrategia de Contenido</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Edición Profesional</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Distribución Multiplataforma</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Reels & Clips</span>
-      <span class="ticker-item"><span class="ticker-dot"></span>Copywriting</span>
-    </div>
-  </div>
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" aria-label="Hero">
+      <video
+        class="hero-video"
+        id="heroVideo"
+        src="Recursos/front_podcast.mp4"
+        autoplay muted loop playsinline
+        aria-hidden="true"
+      ></video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-gradient" aria-hidden="true"></div>
 
-  <section class="showreel">
-    <div class="sr-header">
-      <div>
-        <p class="sec-label">Nuestro trabajo</p>
-        <h2 class="sec-h2">Contenido que<br>genera impacto</h2>
-      </div>
-      <p class="sec-desc-r">Así suena y se ve el trabajo que producimos para nuestros clientes.</p>
-    </div>
-    <div class="video-player">
-      <video id="mainVid" src="https://videos.pexels.com/video-files/7989723/7989723-uhd_2560_1440_24fps.mp4" muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
-      <div class="video-overlay" id="mainOverlay">
-        <div></div>
-        <button class="play-btn" onclick="playMain()" aria-label="Reproducir vídeo">
-          <i class="ti ti-player-play" aria-hidden="true"></i>
-        </button>
-        <p class="video-caption">Showreel — Podcast & Contenido</p>
-      </div>
-    </div>
-    <div class="video-mini-grid">
-      <div class="mini-video" onclick="swapVideo('https://videos.pexels.com/video-files/3255402/3255402-uhd_2560_1440_25fps.mp4')">
-        <video src="https://videos.pexels.com/video-files/3255402/3255402-uhd_2560_1440_25fps.mp4" muted loop autoplay playsinline></video>
-        <p class="mini-label">Producción en estudio</p>
-      </div>
-      <div class="mini-video" onclick="swapVideo('https://videos.pexels.com/video-files/6325929/6325929-uhd_2560_1440_25fps.mp4')">
-        <video src="https://videos.pexels.com/video-files/6325929/6325929-uhd_2560_1440_25fps.mp4" muted loop autoplay playsinline></video>
-        <p class="mini-label">Contenido para redes</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="servicios" style="border-top:0.5px solid #1e1e1e;">
-    <div class="sec-header">
-      <div>
-        <p class="sec-label">Servicios</p>
-        <h2 class="sec-h2">Lo que<br>hacemos</h2>
-      </div>
-      <p class="sec-desc-r">Dos líneas de servicio para construir tu presencia con coherencia.</p>
-    </div>
-    <div class="services-list">
-      <div class="service-row">
-        <span class="svc-num">/01</span>
-        <div class="svc-body">
-          <p class="svc-title">Podcasting para empresas y profesionales</p>
-          <p class="svc-text">Producimos tu podcast de principio a fin. Desde la estrategia y el formato hasta la edición y distribución en todas las plataformas. Tú solo te preocupas de hablar; nosotros hacemos el resto.</p>
-          <div class="svc-tags">
-            <span class="svc-tag">Estrategia & formato</span>
-            <span class="svc-tag">Grabación & edición</span>
-            <span class="svc-tag">Distribución</span>
-            <span class="svc-tag">Gestión de guiones</span>
-          </div>
-        </div>
-        <i class="ti ti-arrow-up-right svc-arrow" aria-hidden="true"></i>
-      </div>
-      <div class="service-row">
-        <span class="svc-num">/02</span>
-        <div class="svc-body">
-          <p class="svc-title">Creación de contenido para redes</p>
-          <p class="svc-text">Transformamos tu conocimiento y tu podcast en contenido estratégico para redes sociales. Más visibilidad, más autoridad, menos tiempo invertido por tu parte.</p>
-          <div class="svc-tags">
-            <span class="svc-tag">Clips & reels</span>
-            <span class="svc-tag">Copy & publicaciones</span>
-            <span class="svc-tag">Estrategia mensual</span>
-            <span class="svc-tag">Análisis & optimización</span>
-          </div>
-        </div>
-        <i class="ti ti-arrow-up-right svc-arrow" aria-hidden="true"></i>
-      </div>
-    </div>
-  </section>
-
-  <section class="about">
-    <div class="about-inner">
-      <div class="about-left">
-        <p class="sec-label">Sobre Kaizen</p>
-        <h2 class="sec-h2">Construimos<br>presencias<br>que perduran.</h2>
-        <p>Kaizen significa mejora continua. Así es como trabajamos: con método, con constancia y con la convicción de que el contenido bien hecho es la mejor inversión que puede hacer una marca.</p>
-      </div>
-      <div class="about-right">
-        <div class="stat-row">
-          <div class="stat"><div class="stat-num">100<span>%</span></div><div class="stat-label">Dedicación a cada proyecto</div></div>
-          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Servicios especializados</div></div>
-        </div>
-        <div class="stat-row">
-          <div class="stat"><div class="stat-num">0<span>€</span></div><div class="stat-label">Coste de consulta inicial</div></div>
-          <div class="stat"><div class="stat-num">24<span>h</span></div><div class="stat-label">Tiempo de respuesta máximo</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="proceso">
-    <div class="sec-header">
-      <div>
-        <p class="sec-label">Proceso</p>
-        <h2 class="sec-h2">Cómo<br>trabajamos</h2>
-      </div>
-      <p class="sec-desc-r">Un proceso claro para que sepas en todo momento dónde estás.</p>
-    </div>
-    <div class="process-grid">
-      <div class="process-step"><p class="ps-num">01 —</p><p class="ps-title">Primera llamada</p><p class="ps-desc">Entendemos tu marca, tus objetivos y a quién te diriges. Sin compromiso.</p></div>
-      <div class="process-step"><p class="ps-num">02 —</p><p class="ps-title">Estrategia</p><p class="ps-desc">Diseñamos el plan de contenido y el formato adaptado a lo que necesitas.</p></div>
-      <div class="process-step"><p class="ps-num">03 —</p><p class="ps-title">Producción</p><p class="ps-desc">Grabamos, editamos y preparamos todo. Tú lo revisas y apruebas.</p></div>
-      <div class="process-step"><p class="ps-num">04 —</p><p class="ps-title">Crecimiento</p><p class="ps-desc">Analizamos resultados cada mes y refinamos la estrategia continuamente.</p></div>
-    </div>
-  </section>
-
-  <section class="testi">
-    <div class="testi-inner">
-      <div class="testi-left">
-        <p class="sec-label">Clientes</p>
-        <h2 class="sec-h2" style="font-size:1.6rem;">Lo que dicen<br>de nosotros</h2>
-        <p>Llevamos poco tiempo, pero el resultado habla por sí solo. Este es nuestro primer caso de éxito — y solo es el comienzo.</p>
-        <span class="testi-badge">1 cliente activo</span>
-      </div>
-      <div>
-        <p class="testi-quote">"Desde que empezamos a trabajar con Kaizen, nuestro podcast ha pasado de ser una idea a convertirse en una herramienta real de captación. El equipo entiende el negocio, no solo la producción."</p>
-        <div class="testi-author">
-          <div class="testi-avatar">CL</div>
-          <div>
-            <p class="testi-name">Cliente actual</p>
-            <p class="testi-role">Empresa — Sector a definir</p>
+      <div class="hero-content">
+        <p class="hero-badge kicker">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          Agencia de Podcasting & Contenido — Granada
+        </p>
+        <h1 class="hero-h1">Tu marca,<br><em>amplificada.</em></h1>
+        <div class="hero-bottom">
+          <p class="hero-desc">
+            Producimos podcasts y contenido estratégico para empresas y profesionales
+            que quieren construir autoridad real y conectar con su audiencia.
+          </p>
+          <div class="hero-btns">
+            <a href="#contacto" class="btn-primary">Empezar proyecto</a>
+            <a href="#servicios" class="btn-ghost">Ver servicios</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="contact" id="contacto">
-    <div class="contact-inner">
-      <div class="contact-left">
-        <p class="sec-label">Contacto</p>
-        <h2>¿Tienes un proyecto<br>en mente?</h2>
-        <p>Cuéntanos qué necesitas y te respondemos en menos de 24 horas. Sin compromiso, sin rollos.</p>
-        <a class="contact-ig" href="https://instagram.com" target="_blank">
-          <i class="ti ti-brand-instagram" aria-hidden="true"></i>
-          @kaizen.agency
-        </a>
+      <button class="hero-mute" id="muteBtn" aria-label="Activar sonido del vídeo">
+        <i class="ti ti-volume-off" id="muteIcon" aria-hidden="true"></i>
+        <span id="muteText">Sin sonido</span>
+      </button>
+    </section>
+
+    <!-- ═══ TICKER ═══ -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker" role="presentation">
+        <span class="ticker-item"><span class="ticker-dot"></span>Producción de Podcast</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Estrategia de Contenido</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Edición Profesional</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Distribución Multiplataforma</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Reels & Clips</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Copywriting</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"><span class="ticker-dot"></span>Producción de Podcast</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Estrategia de Contenido</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Edición Profesional</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Distribución Multiplataforma</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Reels & Clips</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Copywriting</span>
       </div>
-      <form class="form" action="https://formspree.io/f/xlgvzbbv" method="POST" id="contactForm">
-        <div class="form-row">
-          <input type="text" name="nombre" placeholder="Nombre" required />
-          <input type="email" name="email" placeholder="Email" required />
-        </div>
-        <input type="text" name="empresa" placeholder="Empresa (opcional)" />
-        <select name="servicio"><option value="" disabled selected>¿En qué podemos ayudarte?</option><option>Podcast para mi empresa</option><option>Creación de contenido</option><option>Ambos servicios</option><option>Tengo otra consulta</option></select>
-        <textarea name="mensaje" placeholder="Cuéntanos un poco más sobre tu proyecto..."></textarea>
-        <button class="form-submit" type="submit">Enviar mensaje →</button>
-        <p id="formSuccess" style="display:none;color:#f87316;font-size:13px;text-align:center;margin-top:0.5rem;">Mensaje enviado. Te respondemos en menos de 24h.</p>
-      </form>
     </div>
-  </section>
 
+    <!-- ═══ SHOWREEL ═══ -->
+    <section class="showreel" aria-labelledby="showreel-title">
+      <div class="sec-header" data-reveal>
+        <div>
+          <p class="kicker">Nuestro trabajo</p>
+          <h2 class="section-title" id="showreel-title">Contenido que<br>genera impacto</h2>
+        </div>
+        <p class="sec-desc-r">Así suena y se ve el trabajo que producimos para nuestros clientes.</p>
+      </div>
+
+      <div class="video-player" data-reveal data-delay="1">
+        <video
+          id="mainVid"
+          src="https://videos.pexels.com/video-files/7989723/7989723-uhd_2560_1440_24fps.mp4"
+          muted loop playsinline
+        ></video>
+        <div class="video-overlay" id="mainOverlay">
+          <div></div>
+          <button class="play-btn" aria-label="Reproducir vídeo">
+            <!-- inline SVG play icon — no external dependency -->
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+          <p class="video-caption">Showreel — Podcast & Contenido</p>
+        </div>
+      </div>
+
+      <div class="video-mini-grid" data-reveal data-delay="2">
+        <div class="mini-video"
+          data-src="https://videos.pexels.com/video-files/3255402/3255402-uhd_2560_1440_25fps.mp4"
+          role="button" tabindex="0" aria-label="Ver vídeo: Producción en estudio">
+          <video src="https://videos.pexels.com/video-files/3255402/3255402-uhd_2560_1440_25fps.mp4" muted loop autoplay playsinline></video>
+          <p class="mini-label">Producción en estudio</p>
+        </div>
+        <div class="mini-video"
+          data-src="https://videos.pexels.com/video-files/6325929/6325929-uhd_2560_1440_25fps.mp4"
+          role="button" tabindex="0" aria-label="Ver vídeo: Contenido para redes">
+          <video src="https://videos.pexels.com/video-files/6325929/6325929-uhd_2560_1440_25fps.mp4" muted loop autoplay playsinline></video>
+          <p class="mini-label">Contenido para redes</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ SERVICES ═══ -->
+    <section class="services" id="servicios" aria-labelledby="services-title">
+      <div class="sec-header" data-reveal>
+        <div>
+          <p class="kicker">Servicios</p>
+          <h2 class="section-title" id="services-title">Lo que<br>hacemos</h2>
+        </div>
+        <p class="sec-desc-r">Dos líneas de servicio para construir tu presencia con coherencia.</p>
+      </div>
+
+      <div class="services-list" role="list">
+        <article class="service-row" role="listitem" data-reveal>
+          <span class="svc-num" aria-hidden="true">/01</span>
+          <div class="svc-body">
+            <h3 class="svc-title">Podcasting para empresas y profesionales</h3>
+            <p class="svc-text">Producimos tu podcast de principio a fin. Desde la estrategia y el formato hasta la edición y distribución en todas las plataformas. Tú solo te preocupas de hablar; nosotros hacemos el resto.</p>
+            <ul class="svc-tags" aria-label="Incluye">
+              <li class="svc-tag">Estrategia & formato</li>
+              <li class="svc-tag">Grabación & edición</li>
+              <li class="svc-tag">Distribución</li>
+              <li class="svc-tag">Gestión de guiones</li>
+            </ul>
+          </div>
+          <i class="ti ti-arrow-up-right svc-arrow" aria-hidden="true"></i>
+        </article>
+
+        <article class="service-row" role="listitem" data-reveal data-delay="1">
+          <span class="svc-num" aria-hidden="true">/02</span>
+          <div class="svc-body">
+            <h3 class="svc-title">Creación de contenido para redes</h3>
+            <p class="svc-text">Transformamos tu conocimiento y tu podcast en contenido estratégico para redes sociales. Más visibilidad, más autoridad, menos tiempo invertido por tu parte.</p>
+            <ul class="svc-tags" aria-label="Incluye">
+              <li class="svc-tag">Clips & reels</li>
+              <li class="svc-tag">Copy & publicaciones</li>
+              <li class="svc-tag">Estrategia mensual</li>
+              <li class="svc-tag">Análisis & optimización</li>
+            </ul>
+          </div>
+          <i class="ti ti-arrow-up-right svc-arrow" aria-hidden="true"></i>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ ABOUT ═══ -->
+    <section class="about" aria-labelledby="about-title">
+      <div class="about-inner">
+        <div class="about-left" data-reveal>
+          <p class="kicker">Sobre Kaizen</p>
+          <h2 class="section-title" id="about-title">Construimos<br>presencias<br>que perduran.</h2>
+          <p class="about-desc">Kaizen significa mejora continua. Así es como trabajamos: con método, con constancia y con la convicción de que el contenido bien hecho es la mejor inversión que puede hacer una marca.</p>
+        </div>
+        <div class="about-right">
+          <div class="stat-row" data-reveal>
+            <div class="stat">
+              <p class="stat-num"><span data-count-to="100">100</span><span class="stat-num-suffix">%</span></p>
+              <p class="stat-label">Dedicación a cada proyecto</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num"><span data-count-to="2">2</span></p>
+              <p class="stat-label">Servicios especializados</p>
+            </div>
+          </div>
+          <div class="stat-row" data-reveal data-delay="1">
+            <div class="stat">
+              <p class="stat-num"><span data-count-to="0">0</span><span class="stat-num-suffix">€</span></p>
+              <p class="stat-label">Coste de consulta inicial</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num"><span data-count-to="24">24</span><span class="stat-num-suffix">h</span></p>
+              <p class="stat-label">Tiempo de respuesta máximo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROCESS ═══ -->
+    <section class="process" id="proceso" aria-labelledby="process-title">
+      <div class="sec-header" data-reveal>
+        <div>
+          <p class="kicker">Proceso</p>
+          <h2 class="section-title" id="process-title">Cómo<br>trabajamos</h2>
+        </div>
+        <p class="sec-desc-r">Un proceso claro para que sepas en todo momento dónde estás.</p>
+      </div>
+      <ol class="process-grid" aria-label="Pasos del proceso">
+        <li class="process-step">
+          <p class="ps-num">01 —</p>
+          <h3 class="ps-title">Primera llamada</h3>
+          <p class="ps-desc">Entendemos tu marca, tus objetivos y a quién te diriges. Sin compromiso.</p>
+        </li>
+        <li class="process-step">
+          <p class="ps-num">02 —</p>
+          <h3 class="ps-title">Estrategia</h3>
+          <p class="ps-desc">Diseñamos el plan de contenido y el formato adaptado a lo que necesitas.</p>
+        </li>
+        <li class="process-step">
+          <p class="ps-num">03 —</p>
+          <h3 class="ps-title">Producción</h3>
+          <p class="ps-desc">Grabamos, editamos y preparamos todo. Tú lo revisas y apruebas.</p>
+        </li>
+        <li class="process-step">
+          <p class="ps-num">04 —</p>
+          <h3 class="ps-title">Crecimiento</h3>
+          <p class="ps-desc">Analizamos resultados cada mes y refinamos la estrategia continuamente.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ═══ TESTIMONIAL ═══ -->
+    <section class="testi" aria-labelledby="testi-title">
+      <div class="testi-inner">
+        <div class="testi-left" data-reveal>
+          <p class="kicker">Clientes</p>
+          <h2 class="section-title" id="testi-title" style="font-size:1.6rem;">Lo que dicen<br>de nosotros</h2>
+          <p>Llevamos poco tiempo, pero el resultado habla por sí solo. Este es nuestro primer caso de éxito — y solo es el comienzo.</p>
+          <span class="testi-badge">1 cliente activo</span>
+        </div>
+        <blockquote class="testi-right" data-reveal data-delay="1">
+          <p class="testi-quote">"Desde que empezamos a trabajar con Kaizen, nuestro podcast ha pasado de ser una idea a convertirse en una herramienta real de captación. El equipo entiende el negocio, no solo la producción."</p>
+          <footer class="testi-author">
+            <div class="testi-avatar" aria-hidden="true">CL</div>
+            <div>
+              <p class="testi-name">Cliente actual</p>
+              <p class="testi-role">Empresa — Sector a definir</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ═══ CONTACT ═══ -->
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <div class="contact-left" data-reveal>
+          <p class="kicker">Contacto</p>
+          <h2 class="contact-heading" id="contact-title">¿Tienes un proyecto<br>en mente?</h2>
+          <p class="contact-desc">Cuéntanos qué necesitas y te respondemos en menos de 24 horas. Sin compromiso, sin rollos.</p>
+          <a class="contact-ig" href="https://instagram.com/kaizen.agency" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            @kaizen.agency
+          </a>
+        </div>
+
+        <form
+          class="form"
+          id="contactForm"
+          action="https://formspree.io/f/xlgvzbbv"
+          method="POST"
+          data-reveal data-delay="1"
+          novalidate
+        >
+          <div class="form-row">
+            <div>
+              <label class="sr-only" for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Nombre" required autocomplete="name" />
+            </div>
+            <div>
+              <label class="sr-only" for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Email" required autocomplete="email" />
+            </div>
+          </div>
+          <label class="sr-only" for="empresa">Empresa</label>
+          <input type="text" id="empresa" name="empresa" placeholder="Empresa (opcional)" autocomplete="organization" />
+          <label class="sr-only" for="servicio">Servicio</label>
+          <select id="servicio" name="servicio" required>
+            <option value="" disabled selected>¿En qué podemos ayudarte?</option>
+            <option value="Podcast para mi empresa">Podcast para mi empresa</option>
+            <option value="Creación de contenido">Creación de contenido</option>
+            <option value="Ambos servicios">Ambos servicios</option>
+            <option value="Otra consulta">Tengo otra consulta</option>
+          </select>
+          <label class="sr-only" for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos un poco más sobre tu proyecto..." required></textarea>
+          <button class="form-submit" type="submit">Enviar mensaje →</button>
+          <p class="form-success" role="status" aria-live="polite">
+            Mensaje enviado. Te respondemos en menos de 24h.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
   <footer class="footer">
-    <div class="footer-logo">KAIZEN<span>.</span></div>
-    <p>© 2026 Kaizen Agency. Todos los derechos reservados.</p>
+    <p class="footer-logo">KAIZEN<span>.</span></p>
+    <p class="footer-copy">© 2026 Kaizen Agency. Todos los derechos reservados.</p>
   </footer>
 
-</div>
+  <!-- Scripts — libs first, then brand data, then main — all defer -->
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/manifest.js"></script>
+  <script defer src="main.js?v=20260601"></script>
 
-<script>
-// Formspree AJAX submission
-document.getElementById('contactForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-  const btn = this.querySelector('.form-submit');
-  btn.textContent = 'Enviando...';
-  btn.disabled = true;
-  try {
-    const res = await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { Accept: 'application/json' } });
-    if (res.ok) {
-      this.reset();
-      document.getElementById('formSuccess').style.display = 'block';
-      btn.textContent = 'Enviado ✓';
-    } else {
-      btn.textContent = 'Error — inténtalo de nuevo';
-      btn.disabled = false;
-    }
-  } catch {
-    btn.textContent = 'Error — inténtalo de nuevo';
-    btn.disabled = false;
-  }
-});
-
-function toggleMute() {
-  const v = document.getElementById('heroVideo');
-  const icon = document.getElementById('muteIcon');
-  const txt = document.getElementById('muteText');
-  v.muted = !v.muted;
-  if (v.muted) {
-    icon.className = 'ti ti-volume-off';
-    txt.textContent = 'Sin sonido';
-  } else {
-    icon.className = 'ti ti-volume';
-    txt.textContent = 'Con sonido';
-  }
-}
-
-function playMain() {
-  const v = document.getElementById('mainVid');
-  const overlay = document.getElementById('mainOverlay');
-  v.play();
-  overlay.classList.add('hidden');
-}
-
-function swapVideo(src) {
-  const v = document.getElementById('mainVid');
-  const overlay = document.getElementById('mainOverlay');
-  v.src = src;
-  v.play();
-  overlay.classList.add('hidden');
-}
-</script>
+</body>
+</html>
