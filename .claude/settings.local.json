@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Rename-Item \"c:\\\\Users\\\\pedro\\\\OneDrive\\\\Escritorio\\\\PedroAriasGrowth\\\\kaizen\\\\Web\\\\kaizen_agency_v3_video.html\" \"index.html\")",
+      "PowerShell(gh --version)",
+      "PowerShell(cmdkey /delete:git:https://github.com)"
+    ]
+  }
+}
