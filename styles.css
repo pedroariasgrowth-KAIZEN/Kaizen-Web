@@ -378,6 +378,82 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; letter-spacing: -0.02em;
 .stat-num-suffix { color: var(--accent); }
 .stat-label { font-size: 11px; color: var(--ink-mute); letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--mono); }
 
+/* — Team — */
+.team { padding: clamp(4rem, 8vh, 6rem) var(--gutter); border-top: 0.5px solid var(--line); }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.team-card { display: flex; flex-direction: column; }
+
+.team-card-link { display: block; text-decoration: none; color: inherit; }
+
+.team-photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-3);
+  border: 0.5px solid var(--line);
+  margin-bottom: 1rem;
+  transition: border-color 0.3s var(--ease-out), transform 0.35s var(--ease-out);
+}
+.team-card-link:hover .team-photo { border-color: var(--accent); transform: translateY(-4px); }
+
+.team-initial {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--ink-mute); font-family: var(--mono);
+  background: radial-gradient(circle at 50% 40%, rgba(248,115,22,0.07), transparent 65%);
+}
+.team-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(30%) brightness(0.88);
+  transition: filter 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+  z-index: 1;
+}
+.team-photo img + .team-initial { display: none; }
+.team-card-link:hover .team-photo img { filter: grayscale(0) brightness(1); transform: scale(1.05); }
+
+.team-hover-layer {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,10,0.48);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+.team-card-link:hover .team-hover-layer { opacity: 1; }
+.team-hover-layer i {
+  font-size: 1.6rem; color: #fff;
+  transition: transform 0.3s var(--ease-bounce);
+}
+.team-card-link:hover .team-hover-layer i { transform: scale(1.2); }
+
+.team-name {
+  font-size: 15px; font-weight: 500; color: var(--ink);
+  margin-bottom: 0.2rem; line-height: 1.2;
+  transition: color 0.2s var(--ease-out);
+}
+.team-card-link:hover .team-name { color: var(--accent); }
+.team-role {
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); font-family: var(--mono); margin-bottom: 0.25rem;
+}
+.team-fun { font-size: 12px; color: var(--ink-soft); font-style: italic; line-height: 1.4; }
+
+.team-card--mystery .team-initial {
+  font-size: 3rem; color: rgba(232,228,222,0.08);
+  background:
+    repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(255,255,255,0.018) 5px, rgba(255,255,255,0.018) 10px),
+    radial-gradient(circle at 50% 40%, rgba(248,115,22,0.04), transparent 65%);
+}
+.team-card--mystery .team-name { color: var(--ink-mute); }
+.team-card--mystery .team-fun { color: var(--ink-mute); }
+
 /* — Process — */
 .process { padding: clamp(4rem, 8vh, 6rem) var(--gutter); }
 .process-grid {
@@ -498,11 +574,13 @@ h1, h2, h3, h4 { text-wrap: balance; line-height: 1.05; letter-spacing: -0.02em;
   .process-step { border-right: none; }
   .process-step:nth-child(odd) { border-right: 0.5px solid var(--line); }
   .stat-row { gap: 1.5rem; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 }
 
 @media (min-width: 720px) and (max-width: 959px) {
   .process-grid { grid-template-columns: repeat(2, 1fr); }
   .process-step:nth-child(2) { border-right: none; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* =============================================================
